@@ -1,6 +1,6 @@
-IP: 2a02:4780:50:a3a8:519d:647:2ffa:53bb minutodereflexao.com
-2a02:4780:51:767f:5389:ffd5:1ee5:2299 minutodereflexao.com
-versao publicada: dd396404132fc9fc1f0a75fbb66b7136485d7dfd / main: 5a804b8f5d96674763840c85561f6ea5c8c77030
+IP: 2a02:4780:4d:5cfd:50e7:fe39:69e6:7718 minutodereflexao.com
+2a02:4780:4c:cc6c:bfb0:4d07:51b:6267 minutodereflexao.com
+versao publicada: 34b35a2138374b22f373300c77a6a346f22d56c4 / main: 983c090769519a35c5c5424ee62b630a0db1ef19
 == https://minutodereflexao.com/
 HTTP/2 200 
 content-security-policy: default-src 'self'; script-src 'self' 'sha256-+1REipfgYFncJ/zDFMfTmA7eJ1cPk5g/WQekvagDQpc=' 'sha256-/NZxsL4DfdSM/qs
