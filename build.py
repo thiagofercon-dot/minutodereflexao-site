@@ -164,7 +164,7 @@ src="https://www.facebook.com/tr?id=2184221455784624&ev=PageView&noscript=1"
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="logo" href="/" aria-label="{BRAND}, página inicial">
-      <span class="logo-mark" aria-hidden="true">M</span>
+      <img class="logo-mark logo-photo" src="/assets/thiago-fernandes.jpg" alt="" width="44" height="44">
       <span class="logo-text">{BRAND}</span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button>
@@ -277,7 +277,13 @@ def sales_page(g):
       <span class="ebook-cover-title">{e(g['title'])}</span>
       <span class="mono ebook-cover-brand">{e(g['cover_bottom'])}</span>
     </div>"""
+    offer = (f'''<div class="sp-offer"><p class="mono kicker dark">Sua oferta</p><p class="sp-offer-price">R$ {e(g.get("price",""))}</p><p class="sp-offer-note">Pagamento único. Acesso imediato pelo seu e-mail. 7 dias de garantia.</p>{checkout_btn(g, "Quero o meu exemplar", "btn btn-primary btn-buy")}</div>''' if g.get("price") else "")
     trust = '<p class="mono sp-trust">E-book digital · Acesso pela Hotmart · 7 dias de garantia</p>'
+    price = g.get("price")
+    buy_label = f"Quero o meu exemplar por R$ {price}" if price else "Quero o meu exemplar"
+    price_block = (f'<p class="sp-price"><span class="sp-price-label">E-book digital</span> <span class="sp-price-val">R$ {e(price)}</span> <span class="sp-price-note">pagamento único · acesso imediato</span></p>' if price else "")
+    chips = "".join(f"<li>{x}</li>" for x in (["8 capítulos", "Leitura leve", "Exercícios práticos", "7 dias de garantia"] if price else []))
+    sticky = (f'<div class="sp-sticky" hidden><div><strong>R$ {e(price)}</strong><span>{e(g["title"])}</span></div>{checkout_btn(g, "Comprar agora", "btn btn-primary")}</div>' if price else "")
     problem = "".join(f"<p>{e(x)}</p>" for x in g["problem"])
     cite = f'<cite class="mono">{e(g["quote_cite"])}</cite>' if g.get("quote_cite") else ""
     chapters = "".join(
@@ -289,15 +295,22 @@ def sales_page(g):
     faq = "".join(f"<details><summary>{e(f['q'])}</summary><p>{e(f['a'])}</p></details>" for f in g["faq"])
     body = f"""
 <section class="page-hero sp-hero" data-product="{e(g['title'])}">
-  <div class="wrap sp-hero-inner">
-    <p class="mono kicker"><a href="/guias/">E-books</a> · {e(g['kicker'].split(' · ')[-1])}</p>
-    <h1 class="display">{e(g['title'])}</h1>
-    <p class="sp-subtitle">{e(g['subtitle'])}</p>
-    <img class="sp-cover" src="{g['cover_img']}" alt="Capa do e-book {e(g['title'])}" width="{g['cover_size'][0]}" height="{g['cover_size'][1]}">
-    <p class="lead">{e(g['hero_lead'])}</p>
-    {checkout_btn(g, "Quero o meu exemplar")}
-    {trust}
+  <div class="wrap sp-hero-grid">
+    <div class="sp-hero-media">
+      <img class="sp-cover" src="{g['cover_img']}" alt="Capa do e-book {e(g['title'])}" width="{g['cover_size'][0]}" height="{g['cover_size'][1]}">
+    </div>
+    <div class="sp-hero-copy">
+      <p class="mono kicker"><a href="/guias/">E-books</a> · {e(g['kicker'].split(' · ')[-1])}</p>
+      <h1 class="display">{e(g['title'])}</h1>
+      <p class="sp-subtitle">{e(g['subtitle'])}</p>
+      <p class="lead">{e(g['hero_lead'])}</p>
+      {price_block}
+      {checkout_btn(g, buy_label, "btn btn-light btn-buy")}
+      {trust}
+      <div class="sp-byline"><img src="/assets/thiago-fernandes.jpg" alt="" width="44" height="44"><span>Por <strong>Thiago Fernandes</strong>, Editora Prumo</span></div>
+    </div>
   </div>
+  <div class="wrap"><ul class="sp-chips">{chips}</ul></div>
 </section>
 
 <section class="section">
@@ -347,6 +360,7 @@ def sales_page(g):
 
 <section class="section">
   <div class="wrap narrow">
+    {offer}
     <div class="sp-guarantee">
       <p class="mono kicker dark">Garantia de 7 dias</p>
       <p>Você pode ler com tranquilidade. Se o e-book não fizer sentido para você nos primeiros 7 dias, é só pedir o reembolso pela própria Hotmart, sem complicação.</p>
@@ -363,9 +377,11 @@ def sales_page(g):
       {faq}
     </div>
     <p class="sp-related">Quer começar agora? Leia também <a href="{g['related'][0]}">{e(g['related'][1])}</a>.</p>
-    <p class="center">{checkout_btn(g, "Quero o meu exemplar", "btn btn-primary")}</p>
+    <p class="center">{checkout_btn(g, buy_label, "btn btn-primary")}</p>
   </div>
 </section>
+{sticky}
+{'<script>(function(){var s=document.querySelector(".sp-sticky"),h=document.querySelector(".sp-hero .btn-buy");if(!s||!h||!("IntersectionObserver" in window))return;new IntersectionObserver(function(en){s.hidden=en[0].isIntersecting;}).observe(h);})();</script>' if price else ''}
 """
     ld_book = {"@context": "https://schema.org", "@type": "Book", "name": f"{g['title']}: {g['subtitle']}",
                "author": {"@type": "Person", "name": "Thiago Fernandes"},

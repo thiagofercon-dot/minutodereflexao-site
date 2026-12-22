@@ -334,3 +334,40 @@ blockquote cite{display:block;margin-top:14px;font-style:normal;font-size:.82rem
 .guide-cover{display:block}
 .guide-cover img{display:block;width:100%;height:auto;border-radius:var(--radius-sm)}
 .form-erro{background:#fdecec;border:1px solid #f3b9b9;color:#8a1f1f;border-radius:var(--radius);padding:14px 18px;margin:0 0 20px}
+
+/* página de vendas: layout em duas colunas, preço e barra fixa no celular */
+.sp-hero-grid{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:56px;align-items:center;text-align:left}
+.sp-hero-media{display:flex;justify-content:center}
+.sp-hero .sp-cover{max-width:340px;margin:0;border-radius:6px;box-shadow:0 30px 60px rgba(8,20,55,.45),0 0 0 1px rgba(255,255,255,.08);transform:rotate(-2deg)}
+.sp-hero-copy .lead{margin-left:0}
+.sp-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:6px 0 20px;color:#fff}
+.sp-price-label{font-family:var(--sans);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sky)}
+.sp-price-val{font-family:var(--display);font-size:2.6rem;line-height:1;font-weight:500}
+.sp-price-note{font-size:.85rem;color:rgba(255,255,255,.7)}
+.btn-buy{padding:16px 32px;font-size:1rem;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.sp-byline{display:flex;align-items:center;gap:12px;margin-top:26px;font-size:.9rem;color:rgba(255,255,255,.85)}
+.sp-byline img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--sky)}
+.sp-chips{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:44px 0 0;padding:0}
+.sp-chips li{font-size:.82rem;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:6px 16px;background:rgba(255,255,255,.06)}
+.sp-offer{background:var(--mist);border:1px solid var(--line);border-radius:12px;padding:36px;text-align:center;margin-bottom:30px}
+.sp-offer-price{font-family:var(--display);font-size:3.2rem;line-height:1;color:var(--navy-deep);margin:6px 0 8px}
+.sp-offer-note{font-size:.95rem;color:var(--muted);margin:0 0 22px}
+.sp-chapter{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px}
+.sp-chapter span{font-size:1.5rem}
+.sp-sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(16,32,63,.12)}
+.sp-sticky[hidden]{display:none!important}
+.sp-sticky div{display:flex;flex-direction:column;line-height:1.25;font-size:.8rem;color:var(--muted)}
+.sp-sticky strong{font-size:1.15rem;color:var(--navy-deep)}
+.sp-sticky .btn{padding:12px 22px;white-space:nowrap}
+@media (max-width:860px){
+  .sp-hero-grid{grid-template-columns:1fr;gap:28px;text-align:center}
+  .sp-hero-copy .lead{margin-left:auto}
+  .sp-price,.sp-byline,.sp-chips{justify-content:center}
+  .sp-hero .sp-cover{max-width:220px}
+  .sp-sticky{display:flex}
+  body{padding-bottom:70px}
+}
+
+.logo-photo{width:44px;height:44px;object-fit:cover;object-position:center 20%;border:2px solid var(--sky);padding:0}
+.sp-hero .btn-buy,.sp-hero .btn-buy:visited{color:var(--navy-deep)!important;background:#fff}.sp-hero .btn-buy:hover{background:var(--sky-soft)}
+.sp-hero .btn-buy{text-decoration:none!important}
